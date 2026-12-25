@@ -3,20 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>خەتمی قورئانی پیرۆز</title>
+    <title>SPI QURAN HD - خەتمی قورئانی پیرۆز</title>
     <style>
-        body {
+        * {
             margin: 0;
-            background: #0b0f14;
-            color: #fff;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #0b0f14;
             font-family: sans-serif;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            text-align: center;
             position: relative;
         }
+        /* پەخشەکە بە تەواوی شاشە */
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+        /* نیشانەی SPI QURAN HD لە سووچی چەپ لەسەرەوە */
         .channel-badge {
             position: fixed;
             top: 20px;
@@ -26,6 +37,7 @@
             border-radius: 8px;
             background: rgba(15, 23, 42, 0.55);
             backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             border: 1px solid rgba(255, 255, 255, 0.14);
             color: #f8fafc;
             font-size: 16px;
@@ -36,48 +48,57 @@
             pointer-events: none;
             direction: ltr;
         }
-        .box {
-            padding: 28px 24px;
-            border-radius: 12px;
-            background: #141b24;
-            border: 1px solid #263241;
-            max-width: 380px;
-            width: 90%;
-        }
-        .logo {
-            width: 110px;
+        /* لۆگۆی کەناڵ لە سووچی ڕاست لەسەرەوە */
+        .channel-logo {
+            position: fixed;
+            top: 16px;
+            right: 20px;
+            width: 85px;
             height: auto;
-            margin-bottom: 14px;
-            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.75));
+            z-index: 9999;
+            pointer-events: none;
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.8));
         }
-        h2 {
-            margin: 0 0 8px;
-        }
-        p {
-            margin: 0;
-            color: #cbd5e1;
-            line-height: 1.6;
-        }
-        a.btn {
-            display: inline-block;
-            margin-top: 18px;
-            padding: 10px 20px;
-            background: #10b981;
+        /* دوگمەی بچووکی فریاگوزاری لە خوارەوە ئەگەر لە ناو لاپەڕەدا کار نەکات */
+        .fallback-btn {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9998;
+            padding: 6px 14px;
+            background: rgba(16, 185, 129, 0.85);
             color: #062016;
             text-decoration: none;
+            font-size: 12px;
             font-weight: bold;
-            border-radius: 8px;
+            border-radius: 20px;
+            backdrop-filter: blur(4px);
+            transition: opacity 0.3s;
+            opacity: 0.7;
+        }
+        .fallback-btn:hover {
+            opacity: 1;
         }
     </style>
 </head>
 <body>
+
+    <!-- نیشانەی SPI QURAN HD -->
     <div class="channel-badge">SPI QURAN HD</div>
 
-    <div class="box">
-        <img class="logo" src="https://serverblbas-svg.github.io/LOGO/SPI%20QURAN%20HD.png" alt="لۆگۆ">
-        <h2>خەتمی قورئانی پیرۆز</h2>
-        <p>ئەگەر پەخشەکە لە ناو لاپەڕەدا دەرنەکەوت، بەم دوگمەیە بیکەرەوە:</p>
-        <a class="btn" href="https://webtv.etawaf.com/o/?k=22aed0ba3488a20b543ff84e" target="_blank" rel="noopener">کردنەوەی پەخش</a>
-    </div>
+    <!-- لۆگۆی کەناڵ -->
+    <img class="channel-logo" src="https://raw.githubusercontent.com/serverblbas-svg/LOGO/main/SPI%20QURAN%20HD.png" alt="SPI QURAN HD" onerror="this.style.display='none'">
+
+    <!-- پەخشی قورئان -->
+    <iframe 
+        src="https://webtv.etawaf.com/o/?k=22aed0ba3488a20b543ff84e" 
+        allow="autoplay; fullscreen; encrypted-media" 
+        allowfullscreen>
+    </iframe>
+
+    <!-- دوگمەی کردنەوەی سەربەخۆ -->
+    <a class="fallback-btn" href="https://webtv.etawaf.com/o/?k=22aed0ba3488a20b543ff84e" target="_blank" rel="noopener">کردنەوەی پەخش لە پەنجەرەی نوێ</a>
+
 </body>
 </html>
